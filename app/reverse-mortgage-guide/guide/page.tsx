@@ -4,9 +4,10 @@ import Image from 'next/image';
 import PrintButton from './PrintButton';
 
 export const metadata: Metadata = {
-  title: 'Complete Reverse Mortgage Guide | Dave Davis, NMLS #391214 | Fairway',
+  title: { absolute: 'Complete Reverse Mortgage Guide | Dave Davis, NMLS #391214 | Fairway' },
   description:
     'A comprehensive, no-fluff guide to reverse mortgages (HECMs) — covering eligibility, how much you can access, payout options, costs, protections, and common myths. From Dave Davis at Fairway Independent Mortgage Corporation.',
+  alternates: { canonical: 'https://ownitsocial.com/reverse-mortgage-guide/guide' },
   robots: { index: true, follow: true },
 };
 

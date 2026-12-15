@@ -6,6 +6,7 @@ import FaqSection from '../components/home/FaqSection';
 import Footer from '../components/home/Footer';
 import Nav from '../components/home/Nav';
 import Reveal from '../components/home/Reveal';
+import { generateSEOMetadata } from '@/lib/seo/metadata';
 import type { FAQItem } from '@/lib/seo/structured-data';
 import {
   generateBreadcrumbSchema,
@@ -30,19 +31,11 @@ const TITLE = 'AI Search Optimization (AEO) for Loan Officers, Agents, and Insur
 const DESCRIPTION =
   'Own It Social gets loan officers, real estate agents, and insurance agents recommended by ChatGPT, Google AI Overviews, and Perplexity. AI search optimization (AEO) is built into our done-for-you marketing department.';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generateSEOMetadata({
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    title: `${TITLE} | Own It Social`,
-    description: DESCRIPTION,
-    url: PAGE_URL,
-    type: 'website',
-    siteName: 'Own It Social',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Own It Social' }],
-  },
-};
+  url: '/ai-search-optimization',
+});
 
 const NAV_LINKS = [
   { label: 'What it is', href: '#what' },
@@ -192,6 +185,7 @@ export default function AiSearchOptimizationPage() {
       <div id="top" className="min-h-screen bg-white font-montserrat text-ink antialiased">
         <Nav links={NAV_LINKS} homeHref="/" />
 
+        <main>
         <header className="border-b border-line px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28">
           <div className="mx-auto max-w-[1400px]">
             <p className="font-display text-[12px] font-bold uppercase tracking-[0.14em] text-brand">
@@ -368,6 +362,7 @@ export default function AiSearchOptimizationPage() {
             </Reveal>
           </div>
         </section>
+        </main>
 
         <Footer />
       </div>

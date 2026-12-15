@@ -9,7 +9,9 @@ import ServiceRail, { type Service } from '../components/home/ServiceRail';
 import FaqSection from '../components/home/FaqSection';
 import Footer from '../components/home/Footer';
 import {
+  generateBreadcrumbSchema,
   generateFAQSchema,
+  generateServiceSchema,
   getStructuredDataScript,
   type FAQItem,
 } from '@/lib/seo/structured-data';
@@ -243,14 +245,33 @@ const FAQS: FAQItem[] = [
 ];
 
 export default function InsuranceAgentsPage() {
-  // The only structured data on this page: FAQPage markup for the FAQ section.
+  const serviceSchema = generateServiceSchema({
+    name: 'Insurance Agent Marketing',
+    serviceType: 'Done-for-you marketing department for insurance agents',
+    description: DESCRIPTION,
+    url: PAGE_URL,
+    audience: 'Captive and independent insurance agents and agencies',
+    offers: INSURANCE_SERVICES.map((s) => s.title),
+  });
   const faqSchema = generateFAQSchema(FAQS);
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Insurance Agent Marketing', url: '/insurance-agents' },
+  ]);
 
   return (
     <BookingProvider source="insurance-agents">
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: getStructuredDataScript(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: getStructuredDataScript(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: getStructuredDataScript(breadcrumbSchema) }}
       />
       {/* Arms the scroll reveal only when JS is available, before first paint. */}
       <script
@@ -269,6 +290,7 @@ export default function InsuranceAgentsPage() {
           }}
         />
 
+        <main>
         <Hero
           eyebrow="For insurance agents"
           headline={
@@ -534,6 +556,7 @@ export default function InsuranceAgentsPage() {
             </Reveal>
           </div>
         </section>
+        </main>
 
         <Footer />
       </div>

@@ -72,7 +72,9 @@ export default function AgencyGuide(props: AgencyGuideProps) {
     description,
     author: 'Colin Hickmon',
     datePublished: published,
+    dateModified: published,
     image: '/og-image.png',
+    url: path,
   });
   const faqSchema = generateFAQSchema(faqs);
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -111,6 +113,7 @@ export default function AgencyGuide(props: AgencyGuideProps) {
       <div id="top" className="min-h-screen bg-white font-montserrat text-ink antialiased">
         <Nav links={navLinks} homeHref="/" />
 
+        <main>
         <article>
           {/* ── Title ── */}
           <header className="border-b border-line px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28">
@@ -294,6 +297,7 @@ export default function AgencyGuide(props: AgencyGuideProps) {
             </section>
           )}
         </article>
+        </main>
 
         <Footer />
       </div>

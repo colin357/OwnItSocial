@@ -7,6 +7,10 @@ import { seoConfig } from '@/lib/seo/config';
 // Copilot. Add a bot here rather than relying on the wildcard if a vendor
 // starts requiring an explicit allow.
 const AI_CRAWLERS = [
+  'Googlebot',
+  'Google-Extended',
+  'Google-CloudVertexBot',
+  'Bingbot',
   'GPTBot',
   'OAI-SearchBot',
   'ChatGPT-User',
@@ -16,14 +20,18 @@ const AI_CRAWLERS = [
   'anthropic-ai',
   'PerplexityBot',
   'Perplexity-User',
-  'Google-Extended',
+  'Applebot',
   'Applebot-Extended',
-  'Bingbot',
+  'Meta-ExternalAgent',
+  'DuckAssistBot',
+  'MistralAI-User',
+  'YouBot',
+  'cohere-ai',
   'CCBot',
 ];
 
-// /cmo stays crawlable: it is noindex via its own metadata, and the ad
-// platforms' checkers need to be able to fetch it.
+// /cmo and /chatbot stay crawlable so bots see their noindex metadata
+// (and ad platforms' checkers can fetch /cmo).
 const PRIVATE = ['/api/', '/admin/', '/lanas-birthday'];
 
 export default function robots(): MetadataRoute.Robots {

@@ -6,7 +6,9 @@ import FaqSection from '../components/home/FaqSection';
 import Footer from '../components/home/Footer';
 import Nav from '../components/home/Nav';
 import Reveal from '../components/home/Reveal';
+import { generateSEOMetadata } from '@/lib/seo/metadata';
 import {
+  generateArticleSchema,
   generateBreadcrumbSchema,
   generateFAQSchema,
   getStructuredDataScript,
@@ -29,25 +31,20 @@ import {
 // ---------------------------------------------------------------------------
 
 const PATH = '/what-loan-officers-get';
-const PAGE_URL = `https://ownitsocial.com${PATH}`;
 const UPDATED = '2026-11-25';
 const TITLE = 'What Loan Officers Get From Own It Social';
 const DESCRIPTION =
   'What Own It Social delivers for a loan officer every month: five social posts a week, weekly emails to past borrowers, realtor partners, and prospects, three Google and blog updates a week, and managed Facebook, Instagram, and Google ads. Plus the results to expect, how pricing works, and the terms.';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generateSEOMetadata({
   title: `${TITLE}: Deliverables, Ads, Results, and Terms`,
   description: DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    title: `${TITLE} | Own It Social`,
-    description: DESCRIPTION,
-    url: PAGE_URL,
-    type: 'article',
-    modifiedTime: UPDATED,
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Own It Social' }],
-  },
-};
+  url: PATH,
+  type: 'article',
+  publishedTime: UPDATED,
+  modifiedTime: UPDATED,
+  authors: ['Colin Hickmon'],
+});
 
 const NAV_LINKS = [
   { label: 'At a glance', href: '#glance' },
@@ -183,6 +180,15 @@ const FAQS = [
 ];
 
 export default function WhatLoanOfficersGetPage() {
+  const articleSchema = generateArticleSchema({
+    headline: TITLE,
+    description: DESCRIPTION,
+    author: 'Colin Hickmon',
+    datePublished: UPDATED,
+    dateModified: UPDATED,
+    image: '/og-image.png',
+    url: PATH,
+  });
   const faqSchema = generateFAQSchema(FAQS);
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Home', url: '/' },
@@ -192,6 +198,10 @@ export default function WhatLoanOfficersGetPage() {
 
   return (
     <BookingProvider source="what-loan-officers-get">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: getStructuredDataScript(articleSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: getStructuredDataScript(faqSchema) }}
@@ -209,6 +219,7 @@ export default function WhatLoanOfficersGetPage() {
       <div id="top" className="min-h-screen bg-white font-montserrat text-ink antialiased">
         <Nav links={NAV_LINKS} homeHref="/" />
 
+        <main>
         {/* ── Header ── */}
         <section className="px-5 pb-16 pt-20 sm:px-8 sm:pb-20 sm:pt-28">
           <div className="mx-auto max-w-[1400px]">
@@ -442,6 +453,7 @@ export default function WhatLoanOfficersGetPage() {
             </Reveal>
           </div>
         </section>
+        </main>
 
         <Footer />
       </div>

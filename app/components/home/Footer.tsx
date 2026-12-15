@@ -17,7 +17,7 @@ export const FOOTER_LINKS = [
   { label: 'Work', href: '/#work' },
   { label: 'Portal', href: '/#portal' },
   { label: 'Articles', href: '/articles' },
-  { label: 'Locations', href: '/locations' },
+  { label: 'Insurance agency guide', href: '/insurance-agent-marketing-agencies' },
 ];
 
 export default function Footer() {

@@ -6,6 +6,7 @@ import FaqSection from '../components/home/FaqSection';
 import Footer from '../components/home/Footer';
 import Nav from '../components/home/Nav';
 import Reveal from '../components/home/Reveal';
+import { generateSEOMetadata } from '@/lib/seo/metadata';
 import type { FAQItem } from '@/lib/seo/structured-data';
 import {
   generateBreadcrumbSchema,
@@ -32,19 +33,11 @@ const TITLE = 'Co-Marketing for Loan Officers, Real Estate Agents, and Insurance
 const DESCRIPTION =
   'Done-for-you co-marketing from Own It Social: co-branded flyers, social content, market updates, and homeowner checklists for loan officers, real estate agents, and insurance agents, built to keep both partners within RESPA.';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generateSEOMetadata({
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    title: `${TITLE} | Own It Social`,
-    description: DESCRIPTION,
-    url: PAGE_URL,
-    type: 'website',
-    siteName: 'Own It Social',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Own It Social' }],
-  },
-};
+  url: '/co-marketing',
+});
 
 const NAV_LINKS = [
   { label: 'Partnerships', href: '#partnerships' },
@@ -196,6 +189,7 @@ export default function CoMarketingPage() {
       <div id="top" className="min-h-screen bg-white font-montserrat text-ink antialiased">
         <Nav links={NAV_LINKS} homeHref="/" />
 
+        <main>
         <header className="border-b border-line px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28">
           <div className="mx-auto max-w-[1400px]">
             <p className="font-display text-[12px] font-bold uppercase tracking-[0.14em] text-brand">
@@ -389,6 +383,7 @@ export default function CoMarketingPage() {
             </Reveal>
           </div>
         </section>
+        </main>
 
         <Footer />
       </div>

@@ -70,13 +70,16 @@ export default function BestOfPage({ data }: { data: BestOfData }) {
     description: data.description,
     author: 'Colin Hickmon',
     datePublished: data.updated,
+    dateModified: data.updated,
     image: '/og-image.png',
+    url: data.path,
   });
   const listSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: data.title,
     url: pageUrl,
+    numberOfItems: data.companies.length,
     itemListElement: data.companies.map((c, i) => ({
       '@type': 'ListItem',
       position: i + 1,
@@ -116,6 +119,7 @@ export default function BestOfPage({ data }: { data: BestOfData }) {
           homeHref="/"
         />
 
+        <main>
         <article>
           <header className="border-b border-line px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28">
             <div className="mx-auto max-w-[1400px]">
@@ -308,6 +312,7 @@ export default function BestOfPage({ data }: { data: BestOfData }) {
             </div>
           </div>
         </section>
+        </main>
 
         <Footer />
       </div>

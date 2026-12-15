@@ -3,23 +3,25 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ContactForm from '@/app/components/ContactForm';
 import {
+  generateArticleSchema,
   generateBreadcrumbSchema,
   generateFAQSchema,
   getStructuredDataScript,
 } from '@/lib/seo/structured-data';
+import { generateSEOMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://ownitsocial.com/lead-generation-for-real-estate-agents' },
+export const metadata: Metadata = generateSEOMetadata({
   title: 'Lead Generation for Real Estate Agents: The Complete System (2026)',
   description:
     'Comprehensive lead generation guide for real estate agents. Covers lead sources with cost benchmarks, nurture sequences, conversion frameworks, CRM setup, and the math behind building a predictable pipeline.',
-  keywords: 'lead generation for real estate agents, real estate lead generation, real estate leads, realtor lead generation',
-  openGraph: {
-    title: 'Lead Generation for Real Estate Agents: The Complete System',
-    description: 'Every lead source, nurture workflow, and conversion benchmark real estate agents need to build a predictable pipeline.',
-    type: 'article',
-  },
-};
+  url: '/lead-generation-for-real-estate-agents',
+  type: 'article',
+  publishedTime: '2026-01-15',
+  modifiedTime: '2026-12-14',
+  authors: ['Colin Hickmon'],
+  keywords:
+    'lead generation for real estate agents, real estate lead generation, real estate leads, realtor lead generation',
+});
 
 const faqs = [
   {
@@ -148,14 +150,27 @@ const leadSources = [
 ];
 
 export default function LeadGenerationForRealEstateAgentsPage() {
+  const articleSchema = generateArticleSchema({
+    headline: 'Lead Generation for Real Estate Agents: A Revenue-First Framework',
+    description:
+      'Every lead source, nurture workflow, and conversion benchmark real estate agents need to build a predictable pipeline.',
+    author: 'Colin Hickmon',
+    datePublished: '2026-01-15',
+    dateModified: '2026-12-14',
+    url: '/lead-generation-for-real-estate-agents',
+    image: '/og-image.png',
+    keywords: ['lead generation for real estate agents', 'real estate lead generation', 'realtor lead generation'],
+  });
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Home', url: '/' },
+    { name: 'Articles', url: '/articles' },
     { name: 'Lead Generation for Real Estate Agents', url: '/lead-generation-for-real-estate-agents' },
   ]);
   const faqSchema = generateFAQSchema(faqs);
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: getStructuredDataScript(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: getStructuredDataScript(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: getStructuredDataScript(faqSchema) }} />
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
@@ -170,6 +185,8 @@ export default function LeadGenerationForRealEstateAgentsPage() {
             </Link>
           </div>
         </header>
+
+        <main>
 
         {/* Hero */}
         <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
@@ -645,6 +662,8 @@ export default function LeadGenerationForRealEstateAgentsPage() {
           </div>
         </section>
 
+        </main>
+
         {/* Footer */}
         <footer className="bg-gray-900 text-gray-400 py-12">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -656,7 +675,7 @@ export default function LeadGenerationForRealEstateAgentsPage() {
               <div className="flex gap-6 text-sm">
                 <Link href="/" className="hover:text-white transition-colors">Home</Link>
                 <Link href="/lead-generation-for-real-estate-agents" className="hover:text-white transition-colors">RE Lead Gen</Link>
-                <Link href="/social-media-marketing-agency-near-me" className="hover:text-white transition-colors">Social Media</Link>
+                <Link href="/best-marketing-agencies-for-real-estate-agents" className="hover:text-white transition-colors">Agency Comparisons</Link>
                 <Link href="/#contact" className="hover:text-white transition-colors">Contact</Link>
               </div>
             </div>

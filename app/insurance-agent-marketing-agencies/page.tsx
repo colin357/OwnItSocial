@@ -5,6 +5,7 @@ import {
   INSURANCE_AGENT_ALTERNATIVES,
   INSURANCE_CONTRACT_CHECKLIST,
 } from '../data/insurance-agent-alternatives';
+import { generateSEOMetadata } from '@/lib/seo/metadata';
 
 // ---------------------------------------------------------------------------
 // /insurance-agent-marketing-agencies — the insurance version of the loan
@@ -14,25 +15,20 @@ import {
 // ---------------------------------------------------------------------------
 
 const PATH = '/insurance-agent-marketing-agencies';
-const PAGE_URL = `https://ownitsocial.com${PATH}`;
 const TITLE = 'How to Choose a Marketing Agency as an Insurance Agent';
 const DESCRIPTION =
   'A plain guide for insurance agents comparing marketing agencies: eight ways to buy marketing compared on cost and who does the work, an eight-point contract checklist with carrier review and texting consent, the red flags, and how Own It Social fits.';
 const PUBLISHED = '2026-11-18';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generateSEOMetadata({
   title: `${TITLE} (and how Own It Social compares)`,
   description: DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    title: `${TITLE} | Own It Social`,
-    description: DESCRIPTION,
-    url: PAGE_URL,
-    type: 'article',
-    publishedTime: PUBLISHED,
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Own It Social' }],
-  },
-};
+  url: PATH,
+  type: 'article',
+  publishedTime: PUBLISHED,
+  modifiedTime: PUBLISHED,
+  authors: ['Colin Hickmon'],
+});
 
 const FIT: Array<[string, string]> = [
   ['Deliverables', 'Weekly social content across Instagram, Facebook, and LinkedIn; CRM email and SMS follow-up for open quotes, renewals, and cross-sells; Google Business Profile and review requests; AI search optimization (AEO); co-branded material for realtor and loan officer partners. Quantities are scoped to your agency and written into the agreement.'],

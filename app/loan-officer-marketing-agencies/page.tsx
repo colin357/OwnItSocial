@@ -5,6 +5,7 @@ import {
   CONTRACT_CHECKLIST,
   LOAN_OFFICER_ALTERNATIVES,
 } from '../data/loan-officer-alternatives';
+import { generateSEOMetadata } from '@/lib/seo/metadata';
 
 // ---------------------------------------------------------------------------
 // /loan-officer-marketing-agencies — a buyer's guide for the loan officer who
@@ -16,24 +17,20 @@ import {
 // ---------------------------------------------------------------------------
 
 const PATH = '/loan-officer-marketing-agencies';
-const PAGE_URL = `https://ownitsocial.com${PATH}`;
 const TITLE = 'How to Choose a Marketing Agency as a Loan Officer';
 const DESCRIPTION =
   'A plain guide to loan officer marketing agencies: the seven ways to buy marketing compared on cost and who does the work, an eight-point contract checklist, the red flags, and how Own It Social fits.';
 const PUBLISHED = '2026-09-15';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generateSEOMetadata({
   title: `${TITLE} (and how Own It Social compares)`,
   description: DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    title: `${TITLE} | Own It Social`,
-    description: DESCRIPTION,
-    url: PAGE_URL,
-    type: 'article',
-    publishedTime: PUBLISHED,
-  },
-};
+  url: PATH,
+  type: 'article',
+  publishedTime: PUBLISHED,
+  modifiedTime: PUBLISHED,
+  authors: ['Colin Hickmon'],
+});
 
 const FIT: Array<[string, string]> = [
   ['Deliverables', 'Typically five social posts a week across Instagram, Facebook, and LinkedIn; weekly email to past borrowers, realtor partners, and prospects; three Google Business Profile and blog updates a week with review requests; managed Facebook, Instagram, and Google ads; AI search optimization (AEO); co-branded realtor material. Quantities are scoped to your book and written into the agreement.'],

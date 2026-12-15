@@ -2,14 +2,49 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://ownitsocial.com/articles' },
-  title: 'Marketing Agency Resources & City Guides | Own It Social',
-  description: 'Comprehensive guides comparing the best marketing agencies across major US cities. Side-by-side reviews, pricing comparisons, and expert insights.',
-  keywords: 'marketing agency guides, marketing agency comparisons, best marketing agencies, marketing agency reviews',
-};
+import { generateSEOMetadata } from '@/lib/seo/metadata';
+import {
+  generateBreadcrumbSchema,
+  generateCollectionPageSchema,
+  getStructuredDataScript,
+} from '@/lib/seo/structured-data';
 
-const articles: Array<{ title: string; description: string; url: string; category: string; location?: string }> = [
+const TITLE = 'Marketing Agency Resources, Buyer Guides & Comparisons';
+const DESCRIPTION =
+  'Comprehensive buyer guides, agency comparisons, and AI search (AEO) resources for loan officers, real estate agents, and insurance agents.';
+
+export const metadata: Metadata = generateSEOMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  url: '/articles',
+  keywords: [
+    'marketing agency guides',
+    'marketing agency comparisons',
+    'loan officer marketing resources',
+    'insurance agent marketing guides',
+    'AI search optimization guides',
+  ],
+});
+
+const articles: Array<{ title: string; description: string; url: string; category: string }> = [
+  {
+    title: 'What Loan Officers Get From Own It Social',
+    description: 'Monthly deliverables, paid ads management, realistic targets, pricing scope, and month-to-month terms explained plainly.',
+    url: '/what-loan-officers-get',
+    category: 'Service Guide',
+  },
+  {
+    title: 'AI Search Optimization (AEO) for Loan Officers, Agents, and Insurance',
+    description: 'How Answer Engine Optimization gets local mortgage, real estate, and insurance professionals recommended by ChatGPT, Google AI Overviews, and Perplexity.',
+    url: '/ai-search-optimization',
+    category: 'AEO Guide',
+  },
+  {
+    title: 'Co-Marketing for Loan Officers, Real Estate Agents, and Insurance Agents',
+    description: 'How done-for-you co-branded flyers, social content, and partner campaigns work while staying within RESPA Section 8.',
+    url: '/co-marketing',
+    category: 'Co-Marketing',
+  },
   {
     title: 'How to Choose a Marketing Agency as an Insurance Agent',
     description: 'Eight ways insurance agents buy marketing, compared on cost and who does the work, plus a contract checklist.',
@@ -77,116 +112,93 @@ const articles: Array<{ title: string; description: string; url: string; categor
     category: 'Comparison',
   },
   {
-    title: 'Best Marketing Agencies in Miami, FL',
-    description: 'Comprehensive comparison of top marketing agencies in Miami, including pricing, services, and expert reviews.',
-    url: '/best-marketing-agencies-miami',
-    location: 'Miami, FL',
-    category: 'City Guide',
+    title: 'Lead Generation for Real Estate Agents',
+    description: 'Practical lead generation systems for real estate agents combining social content, paid ads, and CRM follow-up.',
+    url: '/lead-generation-for-real-estate-agents',
+    category: 'Real Estate Guide',
   },
   {
-    title: 'Best Marketing Agencies in Chicago, IL',
-    description: 'Find the perfect marketing agency in Chicago with our detailed comparison of top agencies.',
-    url: '/best-marketing-agencies-chicago',
-    location: 'Chicago, IL',
-    category: 'City Guide',
-  },
-  {
-    title: 'Best Marketing Agencies in New York, NY',
-    description: 'Comparison of New York\'s leading marketing agencies with pricing and service details.',
-    url: '/best-marketing-agencies-new-york',
-    location: 'New York, NY',
-    category: 'City Guide',
-  },
-  {
-    title: 'Best Marketing Agencies in Los Angeles, CA',
-    description: 'Discover the top marketing agencies in Los Angeles and compare their services and pricing.',
-    url: '/best-marketing-agencies-los-angeles',
-    location: 'Los Angeles, CA',
-    category: 'City Guide',
-  },
-  {
-    title: 'Best Marketing Agencies in Dallas, TX',
-    description: 'Expert comparison of Dallas marketing agencies to help you choose the right partner.',
-    url: '/best-marketing-agencies-dallas',
-    location: 'Dallas, TX',
-    category: 'City Guide',
-  },
-  {
-    title: 'Best Marketing Agencies in Naples, FL',
-    description: 'Compare top marketing agencies in Naples, Florida with our comprehensive guide.',
-    url: '/best-marketing-agencies-naples',
-    location: 'Naples, FL',
-    category: 'City Guide',
-  },
-  {
-    title: 'Best Marketing Agencies in Sarasota, FL',
-    description: 'Find the best marketing agency in Sarasota with detailed comparisons and reviews.',
-    url: '/best-marketing-agencies-sarasota',
-    location: 'Sarasota, FL',
-    category: 'City Guide',
-  },
-  {
-    title: 'Best Marketing Agencies in Tampa, FL',
-    description: 'Comparison of Tampa\'s top marketing agencies with pricing and service information.',
-    url: '/best-marketing-agencies-tampa',
-    location: 'Tampa, FL',
-    category: 'City Guide',
-  },
-  {
-    title: 'Marketing Agency in Miami',
-    description: 'Learn about Own It Social\'s marketing services in Miami and how we help businesses grow.',
-    url: '/marketing-agency-miami',
-    location: 'Miami, FL',
-    category: 'Landing Page',
+    title: 'PPC Digital Marketing Agency Guide',
+    description: 'How paid search and paid social campaigns work together to generate predictable buyer and client conversations.',
+    url: '/ppc-digital-marketing-agency',
+    category: 'Paid Media Guide',
   },
 ];
 
 export default function ArticlesPage() {
+  const collectionSchema = generateCollectionPageSchema({
+    name: TITLE,
+    description: DESCRIPTION,
+    url: '/articles',
+    items: articles.map((article) => ({
+      name: article.title,
+      url: article.url,
+      description: article.description,
+      type: 'Article',
+    })),
+  });
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Articles & Guides', url: '/articles' },
+  ]);
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50">
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-          <Link href="/" className="relative h-10 w-56">
-            <Image
-              src="/OWN IT SOCIAL.png"
-              alt="Own It Social"
-              fill
-              className="object-contain object-left"
-              priority
-            />
-          </Link>
-          <Link
-            href="/#contact"
-            className="px-6 py-2.5 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold text-sm hover:shadow-lg hover:scale-105 transition-all duration-200 rounded-full"
-          >
-            Get Free Consultation
-          </Link>
-        </div>
-      </header>
-
-      {/* Hero Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
-        <div className="text-center max-w-4xl mx-auto">
-          <div className="inline-block mb-6 px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold">
-            📚 Marketing Resources & Guides
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: getStructuredDataScript(collectionSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: getStructuredDataScript(breadcrumbSchema) }}
+      />
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50">
+        {/* Header */}
+        <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <Link href="/" className="relative h-10 w-56">
+              <Image
+                src="/OWN IT SOCIAL.png"
+                alt="Own It Social"
+                fill
+                className="object-contain object-left"
+                priority
+              />
+            </Link>
+            <Link
+              href="/#contact"
+              className="px-6 py-2.5 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold text-sm hover:shadow-lg hover:scale-105 transition-all duration-200 rounded-full"
+            >
+              Get Free Consultation
+            </Link>
           </div>
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-tight mb-6">
-            <span className="text-black">Marketing Agency</span>
-            <br />
-            <span className="bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-              Resources & Guides
-            </span>
-          </h1>
-          <p className="text-xl mb-8 text-gray-700 leading-relaxed">
-            Comparisons and practical guides to help you find the perfect marketing agency for your business.
-          </p>
-        </div>
-      </section>
+        </header>
 
-      {/* Articles Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <main>
+        {/* Hero Section */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
+          <div className="text-center max-w-4xl mx-auto">
+            <div className="inline-block mb-6 px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold">
+              📚 Marketing Resources &amp; Guides
+            </div>
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-tight mb-6">
+              <span className="text-black">Marketing Agency</span>
+              <br />
+              <span className="bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+                Resources &amp; Guides
+              </span>
+            </h1>
+            <p className="text-xl mb-8 text-gray-700 leading-relaxed">
+              Comparisons and practical guides to help you find the perfect marketing agency for your business.
+            </p>
+          </div>
+        </section>
+
+        {/* Articles Grid */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+          <h2 className="sr-only">All Marketing Guides and Comparisons</h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {articles.map((article) => (
             <Link
               key={article.url}
@@ -197,11 +209,6 @@ export default function ArticlesPage() {
                 <span className="inline-block px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-semibold mb-2">
                   {article.category}
                 </span>
-                {article.location && (
-                  <span className="inline-block ml-2 px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">
-                    📍 {article.location}
-                  </span>
-                )}
               </div>
 
               <h3 className="text-2xl font-black text-gray-900 mb-3 group-hover:text-purple-600 transition-colors">
@@ -242,44 +249,46 @@ export default function ArticlesPage() {
             </svg>
           </Link>
         </div>
-      </section>
+        </section>
+        </main>
 
-      {/* Footer */}
-      <footer className="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div className="md:col-span-2">
-              <div className="font-black text-2xl bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-4">
-                OWN IT SOCIAL
+        {/* Footer */}
+        <footer className="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid md:grid-cols-4 gap-8 mb-8">
+              <div className="md:col-span-2">
+                <div className="font-black text-2xl bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-4">
+                  OWN IT SOCIAL
+                </div>
+                <p className="text-gray-500 mb-4">
+                  Full-service marketing agency specializing in mortgage, real estate, and insurance marketing.
+                </p>
               </div>
-              <p className="text-gray-500 mb-4">
-                Full-service marketing agency specializing in real estate and finance marketing.
-              </p>
+              <div>
+                <h4 className="font-bold text-white mb-4">Services</h4>
+                <ul className="space-y-2">
+                  <li><Link href="/loan-officer-marketing" className="hover:text-white transition">Loan Officer Marketing</Link></li>
+                  <li><Link href="/real-estate-marketing" className="hover:text-white transition">Real Estate Marketing</Link></li>
+                  <li><Link href="/insurance-agents" className="hover:text-white transition">Insurance Agent Marketing</Link></li>
+                  <li><Link href="/#contact" className="hover:text-white transition">Contact</Link></li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-bold text-white mb-4">Resources</h4>
+                <ul className="space-y-2">
+                  <li><Link href="/articles" className="hover:text-white transition">Articles</Link></li>
+                  <li><Link href="/loan-officer-marketing-agencies" className="hover:text-white transition">Loan Officer Agency Guide</Link></li>
+                  <li><Link href="/insurance-agent-marketing-agencies" className="hover:text-white transition">Insurance Agency Guide</Link></li>
+                  <li><Link href="/ai-search-optimization" className="hover:text-white transition">AI Search Optimization</Link></li>
+                </ul>
+              </div>
             </div>
-            <div>
-              <h4 className="font-bold text-white mb-4">Quick Links</h4>
-              <ul className="space-y-2">
-                <li><Link href="/#services" className="hover:text-white transition">Services</Link></li>
-                <li><Link href="/#how-it-works" className="hover:text-white transition">How It Works</Link></li>
-                <li><Link href="/#about" className="hover:text-white transition">About</Link></li>
-                <li><Link href="/#contact" className="hover:text-white transition">Contact</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-bold text-white mb-4">Resources</h4>
-              <ul className="space-y-2">
-                <li><Link href="/articles" className="hover:text-white transition">Articles</Link></li>
-                <li><Link href="/marketing-agency-miami" className="hover:text-white transition">Marketing Agency Miami</Link></li>
-                <li><Link href="/best-marketing-agencies-miami" className="hover:text-white transition">Best Agencies Miami</Link></li>
-                <li><Link href="/locations" className="hover:text-white transition">All Locations</Link></li>
-              </ul>
+            <div className="text-center text-sm border-t border-gray-800 pt-8">
+              <p>© 2026 OwnItSocial.com | All rights reserved.</p>
             </div>
           </div>
-          <div className="text-center text-sm border-t border-gray-800 pt-8">
-            <p>© 2026 OwnItSocial.com | All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
-    </div>
+        </footer>
+      </div>
+    </>
   );
 }

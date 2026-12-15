@@ -11,7 +11,7 @@ import PortalPreview from '../components/home/PortalPreview';
 import Reveal from '../components/home/Reveal';
 import ServiceRail from '../components/home/ServiceRail';
 import { LOAN_OFFICER_FAQS } from '../data/loan-officer-faqs';
-import { cities } from '../data/cities';
+import { generateSEOMetadata } from '@/lib/seo/metadata';
 import {
   generateBreadcrumbSchema,
   generateFAQSchema,
@@ -27,7 +27,6 @@ import {
 // This page exists so search engines and AI assistants have a public page that
 // answers, in plain text, what we do, who it is for, what is included, how it
 // compares to the alternatives, and what loan officers ask before hiring us.
-// It is also the parent of every /loan-officer-marketing/[city] page.
 //
 // No pricing here by design.
 // ---------------------------------------------------------------------------
@@ -36,18 +35,11 @@ const PAGE_URL = 'https://ownitsocial.com/loan-officer-marketing';
 const DESCRIPTION =
   'Own It Social is the marketing department for loan officers who want to be the go-to lender in their market: weekly social content, CRM email and SMS follow-up, Google Business Profile, AI search optimization, managed paid ads, and realtor co-marketing, all done for you. Built for referrals and repeat business, not bought leads.';
 
-export const metadata: Metadata = {
-  title: 'Loan Officer Marketing — a done-for-you marketing department',
+export const metadata: Metadata = generateSEOMetadata({
+  title: 'Loan Officer Marketing — A Done-For-You Marketing Department',
   description: DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    title: 'Loan Officer Marketing — a done-for-you marketing department | Own It Social',
-    description:
-      'Weekly social content, CRM follow-up, Google presence, and realtor co-marketing for loan officers, handled by one team. Book a free strategy session.',
-    url: PAGE_URL,
-    type: 'website',
-  },
-};
+  url: '/loan-officer-marketing',
+});
 
 const NAV_LINKS = [
   { label: 'What we do', href: '#department' },
@@ -210,6 +202,7 @@ export default function LoanOfficerMarketingPage() {
       <div id="top" className="min-h-screen bg-white font-montserrat text-ink antialiased">
         <Nav links={NAV_LINKS} homeHref="/" />
 
+        <main>
         <Hero
           eyebrow="Loan officer marketing"
           headline={
@@ -511,20 +504,28 @@ export default function LoanOfficerMarketingPage() {
           faqs={LOAN_OFFICER_FAQS}
         />
 
-        {/* ── Markets ── */}
+        {/* ── Related guides & comparisons ── */}
         <section className="px-5 py-16 sm:px-8 sm:py-20">
           <div className="mx-auto max-w-[1400px]">
             <p className="font-display text-[12px] font-bold uppercase tracking-[0.14em] text-muted">
-              Loan officer marketing by market
+              Loan officer marketing guides &amp; comparisons
             </p>
             <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-              {cities.map((city) => (
-                <li key={city.slug}>
+              {[
+                { label: 'What loan officers get', href: '/what-loan-officers-get' },
+                { label: 'How to choose a marketing agency', href: '/loan-officer-marketing-agencies' },
+                { label: 'Best marketing agencies for loan officers', href: '/best-marketing-agencies-for-loan-officers' },
+                { label: 'Best social media companies for loan officers', href: '/best-social-media-marketing-companies-for-loan-officers' },
+                { label: 'Best AEO companies for loan officers', href: '/best-aeo-companies-for-loan-officers' },
+                { label: 'AI search optimization (AEO)', href: '/ai-search-optimization' },
+                { label: 'Realtor co-marketing', href: '/co-marketing' },
+              ].map((guide) => (
+                <li key={guide.href}>
                   <Link
-                    href={`/loan-officer-marketing/${city.slug}`}
+                    href={guide.href}
                     className="text-[15px] text-ink underline decoration-line underline-offset-4 transition-colors hover:text-brand"
                   >
-                    {city.name}, {city.state}
+                    {guide.label}
                   </Link>
                 </li>
               ))}
@@ -551,6 +552,7 @@ export default function LoanOfficerMarketingPage() {
             </Reveal>
           </div>
         </section>
+        </main>
 
         <Footer />
       </div>

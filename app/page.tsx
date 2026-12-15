@@ -12,27 +12,22 @@ import WorkGallery from './components/home/WorkGallery';
 import FaqSection from './components/home/FaqSection';
 import Footer from './components/home/Footer';
 import { HOMEPAGE_FAQS } from './data/loan-officer-faqs';
+import { generateSEOMetadata } from '@/lib/seo/metadata';
 import {
   generateFAQSchema,
   generateOrganizationSchema,
   generateLocalBusinessSchema,
   generateReviewSchema,
+  generateWebSiteSchema,
   getStructuredDataScript,
 } from '@/lib/seo/structured-data';
 
-export const metadata: Metadata = {
-  title: 'Own It Social — the marketing department for loan officers',
+export const metadata: Metadata = generateSEOMetadata({
+  title: 'Own It Social — The Marketing Department for Loan Officers',
   description:
     'Done-for-you social content, CRM follow-up, Google and AI search visibility, and co-marketing for loan officers. One team handles the marketing, you stay focused on closing loans. Book a free strategy session.',
-  alternates: { canonical: 'https://ownitsocial.com' },
-  openGraph: {
-    title: 'Own It Social — the marketing department for loan officers',
-    description:
-      'Done-for-you social content, CRM follow-up, Google and AI search visibility, and co-marketing for loan officers. Book a free strategy session.',
-    url: 'https://ownitsocial.com',
-    type: 'website',
-  },
-};
+  url: '/',
+});
 
 // Brand assets already in the repo. Each sits in a fixed box and is fitted with
 // object-contain, so wildly different logo ratios still read as one row.
@@ -82,6 +77,7 @@ const ROLES = [
 export default function Home() {
   // Entity data for search engines and AI assistants. Defaults (description,
   // founder, contact, sameAs, knowsAbout) live in lib/seo/config.ts.
+  const websiteSchema = generateWebSiteSchema();
   const organizationSchema = generateOrganizationSchema();
 
   const localBusinessSchema = generateLocalBusinessSchema({
@@ -102,6 +98,10 @@ export default function Home() {
 
   return (
     <BookingProvider>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: getStructuredDataScript(websiteSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: getStructuredDataScript(organizationSchema) }}
@@ -131,6 +131,7 @@ export default function Home() {
       <div id="top" className="min-h-screen bg-white font-montserrat text-ink antialiased">
         <Nav />
 
+        <main>
         <Hero />
 
         {/* ── Positioning statement + logos ── */}
@@ -428,7 +429,7 @@ export default function Home() {
         />
 
         {/* ── Closing CTA ── */}
-        <section className="bg-brand px-5 py-24 text-white sm:px-8 sm:py-32">
+        <section id="contact" className="scroll-mt-24 bg-brand px-5 py-24 text-white sm:px-8 sm:py-32">
           <div className="mx-auto max-w-[1400px]">
             <Reveal>
               <h2 className="max-w-[18ch] font-display text-[44px] font-black uppercase leading-[0.9] tracking-[-0.02em] sm:text-[70px] lg:text-[96px]">
@@ -446,6 +447,7 @@ export default function Home() {
             </Reveal>
           </div>
         </section>
+        </main>
 
         <Footer />
       </div>

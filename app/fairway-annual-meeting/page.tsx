@@ -6,13 +6,15 @@ import ScrollToTop from './ScrollToTop';
 import {
   generateOrganizationSchema,
   generateLocalBusinessSchema,
-  getStructuredDataScript
+  getStructuredDataScript,
 } from '@/lib/seo/structured-data';
+import { generateSEOMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://ownitsocial.com/fairway-annual-meeting' },
-  title: 'Fairway Annual Meeting Special - Own It Social | $995/mo Marketing for Loan Officers',
-  description: 'Exclusive Fairway Annual Meeting offer: Complete done-for-you marketing for loan officers at $995/mo (normally $1,500/mo). Content, CRM follow-ups, and lead generation.',
+export const metadata: Metadata = generateSEOMetadata({
+  title: 'Fairway Annual Meeting Special — Own It Social | Marketing for Loan Officers',
+  description:
+    'Exclusive Fairway Annual Meeting offer: Complete done-for-you marketing for loan officers at $995/mo (normally $1,500/mo). Content, CRM follow-ups, and lead generation.',
+  url: '/fairway-annual-meeting',
   keywords: [
     'fairway loan officer marketing',
     'mortgage marketing',
@@ -20,33 +22,19 @@ export const metadata: Metadata = {
     'total expert crm',
     'mortgage lead generation',
   ],
-  openGraph: {
-    title: 'Fairway Annual Meeting Special - Own It Social',
-    description: 'Stop posting. Start closing more loans. Complete marketing system for $995/mo.',
-    type: 'website',
-  },
-};
+});
 
 const STRIPE_CHECKOUT_URL = 'https://buy.stripe.com/4gM28rdrj6WD12dgJg2Fa00';
-const VSL_URL = 'https://vimeo.com/1143153318?fl=tl&fe=ec';
 
 export default function FairwayAnnualMeetingPage() {
-  const organizationSchema = generateOrganizationSchema({
-    name: 'Own It Social',
-    url: 'https://ownitsocial.com',
-    logo: 'https://ownitsocial.com/OWN IT SOCIAL.png',
-    sameAs: [
-      'https://twitter.com/ownitsocial',
-    ],
-  });
+  const organizationSchema = generateOrganizationSchema();
 
   const localBusinessSchema = generateLocalBusinessSchema({
     name: 'Own It Social - Fairway Loan Officer Marketing',
+    url: '/fairway-annual-meeting',
     address: {
-      street: '',
       city: 'Miami',
       state: 'FL',
-      postalCode: '',
       country: 'US',
     },
     priceRange: '$$',
@@ -91,6 +79,7 @@ export default function FairwayAnnualMeetingPage() {
           </div>
         </header>
 
+        <main>
         {/* Hero Section */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
           <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -586,10 +575,12 @@ export default function FairwayAnnualMeetingPage() {
           </div>
         </section>
 
+        </main>
+
         {/* Footer */}
         <footer className="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
               <div className="md:col-span-2">
                 <div className="font-black text-2xl bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent mb-4">
                   OWN IT SOCIAL
@@ -601,7 +592,6 @@ export default function FairwayAnnualMeetingPage() {
               <div>
                 <h4 className="font-bold text-white mb-4">Quick Links</h4>
                 <ul className="space-y-2">
-                  <li><a href="#vsl" className="hover:text-white transition">Watch Video</a></li>
                   <li><a href="#what-you-get" className="hover:text-white transition">What You Get</a></li>
                   <li><a href="#pricing" className="hover:text-white transition">Pricing</a></li>
                   <li><a href="#contact" className="hover:text-white transition">Contact</a></li>
@@ -612,19 +602,12 @@ export default function FairwayAnnualMeetingPage() {
                 <ul className="space-y-2">
                   <li><Link href="/" className="hover:text-white transition">Main Site</Link></li>
                   <li><Link href="/articles" className="hover:text-white transition">Articles</Link></li>
-                  <li><Link href="/locations" className="hover:text-white transition">Service Areas</Link></li>
-                </ul>
-              </div>
-              <div>
-                <h4 className="font-bold text-white mb-4">Legal</h4>
-                <ul className="space-y-2">
-                  <li><a href="#" className="hover:text-white transition">Privacy Policy</a></li>
-                  <li><a href="#" className="hover:text-white transition">Terms of Service</a></li>
+                  <li><Link href="/loan-officer-marketing" className="hover:text-white transition">Loan Officer Marketing</Link></li>
                 </ul>
               </div>
             </div>
             <div className="text-center text-sm border-t border-gray-800 pt-8">
-              <p>© 2025 OwnItSocial.com | Fairway Annual Meeting Exclusive | All rights reserved.</p>
+              <p>© 2026 OwnItSocial.com | Fairway Annual Meeting Exclusive | All rights reserved.</p>
             </div>
           </div>
         </footer>

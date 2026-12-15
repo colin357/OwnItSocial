@@ -42,16 +42,16 @@ export default function FaqSection({
           </div>
         </Reveal>
         <Reveal delay={120}>
-          <dl className="border-t border-line">
+          <div className="border-t border-line">
             {faqs.map((faq) => (
               <details
                 key={faq.question}
                 className="group border-b border-line"
               >
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-left">
-                  <dt className="text-[18px] font-semibold leading-[1.4] text-ink sm:text-[20px]">
+                  <h3 className="text-[18px] font-semibold leading-[1.4] text-ink sm:text-[20px]">
                     {faq.question}
-                  </dt>
+                  </h3>
                   <span
                     aria-hidden="true"
                     className="mt-1 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-line text-ink transition-transform group-open:rotate-45"
@@ -68,12 +68,12 @@ export default function FaqSection({
                     </svg>
                   </span>
                 </summary>
-                <dd className="pb-7 text-[16px] leading-[1.7] text-muted sm:text-[17px]">
-                  {faq.answer}
-                </dd>
+                <div className="pb-7 text-[16px] leading-[1.7] text-muted sm:text-[17px]">
+                  <p>{faq.answer}</p>
+                </div>
               </details>
             ))}
-          </dl>
+          </div>
         </Reveal>
       </div>
     </section>

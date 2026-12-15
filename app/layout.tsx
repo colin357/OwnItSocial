@@ -41,19 +41,20 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://ownitsocial.com'),
   title: {
-    default: "Own It Social — Human Made Marketing | Social Media, Email & Paid Ads",
+    default: "Own It Social — The Marketing Department for Loan Officers",
     template: "%s | Own It Social",
   },
-  description: "A full-service marketing agency where real people write, film, and edit the work. Social media, email marketing, paid ads, and AI optimization — made by humans, built to drive real results.",
+  description:
+    "Done-for-you social content, CRM follow-up, Google and AI search visibility (AEO), paid ads, and co-marketing for loan officers, real estate agents, and insurance agents.",
   keywords: [
-    'marketing agency',
-    'social media management',
-    'email marketing',
-    'paid advertising',
-    'digital marketing',
-    'AI optimization',
-    'full-service marketing',
-    'human made marketing',
+    'loan officer marketing',
+    'mortgage marketing agency',
+    'real estate marketing agency',
+    'insurance agent marketing',
+    'AI search optimization',
+    'answer engine optimization',
+    'done-for-you marketing department',
+    'co-marketing',
   ],
   authors: [{ name: 'Colin Hickmon' }, { name: 'Own It Social' }],
   creator: 'Own It Social',
@@ -63,21 +64,23 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://ownitsocial.com',
     siteName: 'Own It Social',
-    title: 'Own It Social — Human Made Marketing',
-    description: 'A full-service marketing agency where real people write, film, and edit the work. Social media, email marketing, paid ads, and AI optimization — made by humans.',
+    title: 'Own It Social — The Marketing Department for Loan Officers',
+    description:
+      'Done-for-you social content, CRM follow-up, Google and AI search visibility (AEO), paid ads, and co-marketing for loan officers, real estate agents, and insurance agents.',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Own It Social - Marketing Agency',
+        alt: 'Own It Social — Done-For-You Marketing Department',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Own It Social — Human Made Marketing',
-    description: 'A full-service marketing agency where real people write, film, and edit the work. Social media, email marketing, paid ads, and AI optimization.',
+    title: 'Own It Social — The Marketing Department for Loan Officers',
+    description:
+      'Done-for-you social content, CRM follow-up, Google and AI search visibility (AEO), paid ads, and co-marketing for loan officers, real estate agents, and insurance agents.',
     creator: '@ownitsocial',
     images: ['/og-image.png'],
   },
@@ -115,6 +118,18 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${montserrat.variable} ${archivo.variable}`}>
       <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="Own It Social — LLM Summary (llms.txt)"
+          href="https://ownitsocial.com/llms.txt"
+        />
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="Own It Social — Complete LLM Reference (llms-full.txt)"
+          href="https://ownitsocial.com/llms-full.txt"
+        />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=AW-11353830288"
           strategy="afterInteractive"

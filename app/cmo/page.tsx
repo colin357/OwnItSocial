@@ -2,28 +2,19 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import CtaButton from './CtaButton';
 import { BookingProvider } from './BookingModal';
+import { generateSEOMetadata } from '@/lib/seo/metadata';
 
 // Paid-traffic campaign page — must NOT be indexed. The public, indexable
 // version of this offer lives at /loan-officer-marketing, which is why the
 // canonical points there.
-export const metadata: Metadata = {
+export const metadata: Metadata = generateSEOMetadata({
   title: 'Your New CMO — More Buyers in Your Pipeline, Consistently | Own It Social',
   description:
     'We become your entire marketing department, optimizing everything that brings buyers to you and building it into a consistent system — so you close more loans without hiring, managing, or posting anything yourself.',
-  robots: {
-    index: false,
-    follow: false,
-    nocache: true,
-    googleBot: { index: false, follow: false },
-  },
-  alternates: { canonical: 'https://ownitsocial.com/loan-officer-marketing' },
-  openGraph: {
-    title: 'Your New CMO — More Buyers in Your Pipeline, Consistently',
-    description:
-      'We optimize everything that brings buyers to you and turn it into a consistent system — a full marketing department for a rounding error against the cost of building one. Book your strategy call.',
-    type: 'website',
-  },
-};
+  url: '/cmo',
+  canonical: '/loan-officer-marketing',
+  noindex: true,
+});
 
 // The department, framed as outcomes (role) with the deliverable underneath.
 const DEPARTMENT = [

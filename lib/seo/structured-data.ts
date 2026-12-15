@@ -15,6 +15,9 @@ interface ArticleSchema {
   datePublished: string;
   dateModified?: string;
   image?: string;
+  url?: string;
+  keywords?: string[];
+  speakableSelectors?: string[];
 }
 
 interface BreadcrumbItem {
@@ -34,6 +37,13 @@ interface ServiceSchema {
   serviceType?: string;
   audience?: string;
   offers?: string[];
+  areaServed?:
+    | string
+    | {
+        city: string;
+        state: string;
+        country?: string;
+      };
 }
 
 export interface ReviewItem {
@@ -43,7 +53,15 @@ export interface ReviewItem {
   datePublished?: string;
 }
 
+export interface ListEntityItem {
+  name: string;
+  url?: string;
+  description?: string;
+  type?: 'Organization' | 'Thing' | 'WebPage' | 'Article' | 'Place';
+}
+
 function absolute(path: string): string {
+  if (!path) return seoConfig.siteUrl;
   return path.startsWith('http') ? path : `${seoConfig.siteUrl}${path}`;
 }
 
@@ -59,6 +77,25 @@ export function plainText(html: string): string {
 }
 
 /**
+ * Generates WebSite structured data (JSON-LD) to anchor the site entity in
+ * search engines and AI knowledge graphs.
+ */
+export function generateWebSiteSchema(): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${seoConfig.siteUrl}/#website`,
+    name: seoConfig.siteName,
+    url: seoConfig.siteUrl,
+    description: seoConfig.defaultDescription,
+    inLanguage: 'en-US',
+    publisher: {
+      '@id': `${seoConfig.siteUrl}/#organization`,
+    },
+  };
+}
+
+/**
  * Generates Organization structured data (JSON-LD). Defaults come from
  * seoConfig.organization so every page describes the same entity.
  */
@@ -67,6 +104,7 @@ export function generateOrganizationSchema(
 ): object {
   const org = seoConfig.organization;
   const sameAs = data.sameAs ?? org.sameAs;
+  const logoUrl = absolute(data.logo || org.logo);
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -74,12 +112,25 @@ export function generateOrganizationSchema(
     name: data.name || org.name,
     legalName: org.legalName,
     url: data.url || org.url,
-    logo: absolute(data.logo || org.logo),
+    logo: {
+      '@type': 'ImageObject',
+      url: logoUrl,
+    },
+    image: logoUrl,
     description: data.description || org.description,
     email: org.email,
     founder: {
       '@type': 'Person',
+      '@id': `${seoConfig.siteUrl}/#founder`,
       name: org.founder,
+      jobTitle: 'Founder',
+      worksFor: {
+        '@id': `${seoConfig.siteUrl}/#organization`,
+      },
+    },
+    foundingLocation: {
+      '@type': 'Place',
+      name: org.foundingLocation,
     },
     areaServed: {
       '@type': 'Country',
@@ -97,30 +148,120 @@ export function generateOrganizationSchema(
 }
 
 /**
- * Generates Article structured data (JSON-LD)
+ * Generates Article structured data (JSON-LD) with mainEntityOfPage,
+ * canonical founder linkage, and SpeakableSpecification for AEO.
  */
 export function generateArticleSchema(data: ArticleSchema): object {
+  const isFounder = data.author.trim().toLowerCase() === seoConfig.organization.founder.toLowerCase();
+  const pageUrl = data.url ? absolute(data.url) : undefined;
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: data.headline,
     description: data.description,
+    inLanguage: 'en-US',
+    ...(pageUrl && {
+      url: pageUrl,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': pageUrl,
+      },
+    }),
     author: {
       '@type': 'Person',
+      ...(isFounder && {
+        '@id': `${seoConfig.siteUrl}/#founder`,
+        jobTitle: 'Founder',
+        worksFor: { '@id': `${seoConfig.siteUrl}/#organization` },
+      }),
       name: data.author,
     },
     datePublished: data.datePublished,
     dateModified: data.dateModified || data.datePublished,
     ...(data.image && { image: absolute(data.image) }),
+    ...(data.keywords && data.keywords.length > 0 && { keywords: data.keywords.join(', ') }),
     publisher: {
       '@type': 'Organization',
       '@id': `${seoConfig.siteUrl}/#organization`,
       name: seoConfig.organization.name,
+      url: seoConfig.organization.url,
       logo: {
         '@type': 'ImageObject',
         url: absolute(seoConfig.organization.logo),
       },
     },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: data.speakableSelectors ?? ['h1', 'article header p', 'section h2'],
+    },
+  };
+}
+
+/**
+ * Generates CollectionPage structured data (JSON-LD) for index/hub pages
+ * like /articles and /locations.
+ */
+export function generateCollectionPageSchema(data: {
+  name: string;
+  description: string;
+  url: string;
+  items?: ListEntityItem[];
+}): object {
+  const pageUrl = absolute(data.url);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#webpage`,
+    name: data.name,
+    description: data.description,
+    url: pageUrl,
+    inLanguage: 'en-US',
+    isPartOf: {
+      '@id': `${seoConfig.siteUrl}/#website`,
+    },
+    about: {
+      '@id': `${seoConfig.siteUrl}/#organization`,
+    },
+    ...(data.items && data.items.length > 0 && {
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: data.items.length,
+        itemListElement: data.items.map((item, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: item.name,
+          ...(item.url && { url: absolute(item.url) }),
+          ...(item.description && { description: item.description }),
+        })),
+      },
+    }),
+  };
+}
+
+/**
+ * Generates ItemList structured data (JSON-LD) for ranked lists and comparisons.
+ */
+export function generateItemListSchema(data: {
+  name: string;
+  url: string;
+  items: ListEntityItem[];
+}): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: data.name,
+    url: absolute(data.url),
+    numberOfItems: data.items.length,
+    itemListElement: data.items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': item.type ?? 'Organization',
+        name: item.name,
+        ...(item.url && { url: item.url.startsWith('http') ? item.url : `https://${item.url}` }),
+        ...(item.description && { description: item.description }),
+      },
+    })),
   };
 }
 
@@ -162,6 +303,23 @@ export function generateFAQSchema(faqs: FAQItem[]): object {
  * Generates Service structured data (JSON-LD) for a service page.
  */
 export function generateServiceSchema(data: ServiceSchema): object {
+  const areaServed =
+    typeof data.areaServed === 'object'
+      ? {
+          '@type': 'City',
+          name: `${data.areaServed.city}, ${data.areaServed.state}`,
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: data.areaServed.city,
+            addressRegion: data.areaServed.state,
+            addressCountry: data.areaServed.country ?? 'US',
+          },
+        }
+      : {
+          '@type': 'Country',
+          name: data.areaServed || seoConfig.organization.areaServed,
+        };
+
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -175,10 +333,7 @@ export function generateServiceSchema(data: ServiceSchema): object {
       name: seoConfig.organization.name,
       url: seoConfig.organization.url,
     },
-    areaServed: {
-      '@type': 'Country',
-      name: seoConfig.organization.areaServed,
-    },
+    areaServed,
     ...(data.audience && {
       audience: {
         '@type': 'BusinessAudience',
@@ -241,12 +396,13 @@ export function generateLocalBusinessSchema(data: {
   };
   telephone?: string;
   priceRange?: string;
+  url?: string;
 }): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     name: data.name,
-    url: seoConfig.organization.url,
+    url: data.url ? absolute(data.url) : seoConfig.organization.url,
     image: absolute(seoConfig.organization.logo),
     email: seoConfig.organization.email,
     parentOrganization: { '@id': `${seoConfig.siteUrl}/#organization` },
@@ -264,13 +420,9 @@ export function generateLocalBusinessSchema(data: {
 }
 
 /**
- * Helper function to create structured data script tag
- * Usage in a React component:
- * <script
- *   type="application/ld+json"
- *   dangerouslySetInnerHTML={{ __html: getStructuredDataScript(data) }}
- * />
+ * Helper function to create structured data script tag safely (escaping `<`
+ * per Next.js JSON-LD guidance to prevent script tag termination).
  */
 export function getStructuredDataScript(data: object): string {
-  return JSON.stringify(data);
+  return JSON.stringify(data).replace(/</g, '\\u003c');
 }

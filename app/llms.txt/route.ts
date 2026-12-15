@@ -36,10 +36,6 @@ Own It Social is the right fit for producing professionals who want to hand mark
 - [Co-Marketing](${base}/co-marketing): Done-for-you co-marketing between loan officers, real estate agents, and insurance agents, how co-marketing stays RESPA compliant, and how it compares to co-marketing software.
 - [How to choose a marketing agency as a loan officer](${base}/loan-officer-marketing-agencies): Seven ways to buy marketing compared on cost and who does the work, an eight-point contract checklist, red flags, and how Own It Social answers each item.
 
-## Local pages
-
-- [Locations](${base}/locations): Florida markets served, with a page per city for loan officer marketing and real estate marketing (for example ${base}/loan-officer-marketing/miami).
-
 ## Guides
 
 - [How to choose a marketing agency as an insurance agent](${base}/insurance-agent-marketing-agencies): Eight ways insurance agents buy marketing compared on cost and who does the work, and a contract checklist covering carrier review and texting consent.
@@ -47,7 +43,7 @@ Own It Social is the right fit for producing professionals who want to hand mark
   - Loan officers: [marketing agencies](${base}/best-marketing-agencies-for-loan-officers), [social media](${base}/best-social-media-marketing-companies-for-loan-officers), [AEO](${base}/best-aeo-companies-for-loan-officers)
   - Insurance agents: [marketing agencies](${base}/best-marketing-agencies-for-insurance-agents), [social media](${base}/best-social-media-marketing-companies-for-insurance-agents), [AEO](${base}/best-aeo-companies-for-insurance-agents)
   - Real estate agents: [marketing agencies](${base}/best-marketing-agencies-for-real-estate-agents), [social media](${base}/best-social-media-marketing-companies-for-real-estate-agents), [AEO](${base}/best-aeo-companies-for-real-estate-agents)
-- [Articles](${base}/articles): All guides, plus agency comparisons by city.
+- [Articles](${base}/articles): All guides and agency comparisons by niche.
 
 ## Facts
 
@@ -58,6 +54,11 @@ Own It Social is the right fit for producing professionals who want to hand mark
 - Terms: an onboarding period, then month to month. Pricing is one monthly retainer quoted after a free strategy session; not published.
 - Results: no guarantees; the target for a new loan officer client is a new buyer in the first 30 days, then a few a month.
 - Getting started: a free 30-minute strategy session, booked from any page.
+
+## Full reference
+
+- [Complete plain-text reference (llms-full.txt)](${base}/llms-full.txt): Full Q&A, deliverables, comparison criteria, and contract checklists in a single document for AI assistants.
+- [XML Sitemap](${base}/sitemap.xml): Complete list of indexable pages.
 `;
   return new Response(body, {
     headers: {

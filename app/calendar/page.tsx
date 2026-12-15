@@ -15,6 +15,7 @@ import {
   generateLocalBusinessSchema,
   getStructuredDataScript,
 } from '@/lib/seo/structured-data';
+import { generateSEOMetadata } from '@/lib/seo/metadata';
 
 // ---------------------------------------------------------------------------
 // /calendar — the landing page for Fairway loan officers we meet at the
@@ -29,19 +30,12 @@ import {
 // the same free strategy session.
 // ---------------------------------------------------------------------------
 
-export const metadata: Metadata = {
-  title: 'Own It Social at the Fairway Regional Meeting — marketing for Fairway loan officers',
+export const metadata: Metadata = generateSEOMetadata({
+  title: 'Own It Social at the Fairway Regional Meeting — Marketing for Fairway Loan Officers',
   description:
     'Own It Social is the done-for-you marketing department for Fairway loan officers: social content, Total Expert follow-up, and Google presence. Book a free strategy session.',
-  alternates: { canonical: 'https://ownitsocial.com/calendar' },
-  openGraph: {
-    title: 'Own It Social at the Fairway Regional Meeting — marketing for Fairway loan officers',
-    description:
-      'Done-for-you social content, Total Expert follow-up, and Google presence for Fairway loan officers. Book a free strategy session.',
-    url: 'https://ownitsocial.com/calendar',
-    type: 'website',
-  },
-};
+  url: '/calendar',
+});
 
 // The homepage links minus the ones this page doesn't carry.
 const NAV_LINKS = [
@@ -115,6 +109,7 @@ export default function FairwayRegionalMeetingPage() {
 
   const localBusinessSchema = generateLocalBusinessSchema({
     name: 'Own It Social — marketing for Fairway loan officers',
+    url: '/calendar',
     address: { city: 'Miami', state: 'FL', country: 'US' },
     priceRange: '$$',
   });
@@ -153,6 +148,7 @@ export default function FairwayRegionalMeetingPage() {
           }}
         />
 
+        <main>
         {/* Headline and body are the homepage's, on purpose — only the eyebrow
             changes. Leaving both props off means this hero keeps tracking the
             homepage if that copy is ever reworded. */}
@@ -439,6 +435,8 @@ export default function FairwayRegionalMeetingPage() {
             </Reveal>
           </div>
         </section>
+
+        </main>
 
         {/* ── Footer ── */}
         <footer className="bg-ink px-5 pb-12 pt-20 text-white sm:px-8">

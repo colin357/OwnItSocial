@@ -6,8 +6,8 @@ import FaqSection from '../components/home/FaqSection';
 import Footer from '../components/home/Footer';
 import Nav from '../components/home/Nav';
 import Reveal from '../components/home/Reveal';
-import { cities } from '../data/cities';
 import { industries } from '../data/industries';
+import { generateSEOMetadata } from '@/lib/seo/metadata';
 import type { FAQItem } from '@/lib/seo/structured-data';
 import {
   generateBreadcrumbSchema,
@@ -17,7 +17,7 @@ import {
 } from '@/lib/seo/structured-data';
 
 // ---------------------------------------------------------------------------
-// /real-estate-marketing — parent of the /real-estate-marketing/[city] pages.
+// /real-estate-marketing — done-for-you marketing hub for real estate agents.
 // Lighter than the loan officer hub on purpose: agents are a secondary
 // audience, and much of what we do for them is the co-marketing side of the
 // loan officer work (see /co-marketing).
@@ -28,17 +28,11 @@ const industry = industries['real-estate-marketing'];
 const DESCRIPTION =
   'Done-for-you real estate marketing from Own It Social: listing and market-update content, lead nurture and CRM follow-up, Google and AI search visibility, and lender co-marketing for agents and teams, made by a team of real people.';
 
-export const metadata: Metadata = {
-  title: 'Real Estate Marketing — done-for-you content, follow-up, and local search',
+export const metadata: Metadata = generateSEOMetadata({
+  title: 'Real Estate Marketing — Done-For-You Content, Follow-Up, and Local Search',
   description: DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    title: 'Real Estate Marketing | Own It Social',
-    description: DESCRIPTION,
-    url: PAGE_URL,
-    type: 'website',
-  },
-};
+  url: '/real-estate-marketing',
+});
 
 const FAQS: FAQItem[] = [
   {
@@ -113,6 +107,7 @@ export default function RealEstateMarketingPage() {
           homeHref="/"
         />
 
+        <main>
         <header className="border-b border-line px-5 pb-16 pt-20 sm:px-8 sm:pb-24 sm:pt-28">
           <div className="mx-auto max-w-[1400px]">
             <p className="font-display text-[12px] font-bold uppercase tracking-[0.14em] text-brand">
@@ -165,16 +160,23 @@ export default function RealEstateMarketingPage() {
         <section className="px-5 py-16 sm:px-8 sm:py-20">
           <div className="mx-auto max-w-[1400px]">
             <p className="font-display text-[12px] font-bold uppercase tracking-[0.14em] text-muted">
-              Real estate marketing by market
+              Real estate marketing guides &amp; comparisons
             </p>
             <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-              {cities.map((city) => (
-                <li key={city.slug}>
+              {[
+                { label: 'Best marketing agencies for real estate agents', href: '/best-marketing-agencies-for-real-estate-agents' },
+                { label: 'Best social media companies for real estate agents', href: '/best-social-media-marketing-companies-for-real-estate-agents' },
+                { label: 'Best AEO companies for real estate agents', href: '/best-aeo-companies-for-real-estate-agents' },
+                { label: 'Lead generation for real estate agents', href: '/lead-generation-for-real-estate-agents' },
+                { label: 'AI search optimization (AEO)', href: '/ai-search-optimization' },
+                { label: 'Lender co-marketing', href: '/co-marketing' },
+              ].map((guide) => (
+                <li key={guide.href}>
                   <Link
-                    href={`/real-estate-marketing/${city.slug}`}
+                    href={guide.href}
                     className="text-[15px] text-ink underline decoration-line underline-offset-4 transition-colors hover:text-brand"
                   >
-                    {city.name}, {city.state}
+                    {guide.label}
                   </Link>
                 </li>
               ))}
@@ -194,6 +196,7 @@ export default function RealEstateMarketingPage() {
             </Reveal>
           </div>
         </section>
+        </main>
 
         <Footer />
       </div>

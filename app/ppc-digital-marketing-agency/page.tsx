@@ -3,25 +3,25 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ContactForm from '@/app/components/ContactForm';
 import {
+  generateArticleSchema,
   generateBreadcrumbSchema,
   generateFAQSchema,
   getStructuredDataScript,
 } from '@/lib/seo/structured-data';
+import { generateSEOMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://ownitsocial.com/ppc-digital-marketing-agency' },
+export const metadata: Metadata = generateSEOMetadata({
   title: 'PPC Digital Marketing Agency | Paid Media Advertising Agency Guide (2026)',
   description:
     'The definitive guide to choosing a PPC digital marketing agency. Includes channel strategies, budget frameworks, KPI formulas, account structure best practices, and what to demand from any paid media advertising agency.',
+  url: '/ppc-digital-marketing-agency',
+  type: 'article',
+  publishedTime: '2026-01-15',
+  modifiedTime: '2026-12-14',
+  authors: ['Colin Hickmon'],
   keywords:
     'ppc digital marketing agency, paid media advertising agency, paid media agency, ppc agency, paid search agency, paid social agency, google ads agency, meta ads agency',
-  openGraph: {
-    title: 'PPC Digital Marketing Agency | Paid Media Strategy That Scales Profitably',
-    description:
-      'Real frameworks for choosing and working with a paid media advertising agency. Channel benchmarks, budget planning, KPI formulas, and red flags to avoid.',
-    type: 'article',
-  },
-};
+});
 
 const faqs = [
   {
@@ -77,8 +77,21 @@ const faqs = [
 ];
 
 export default function PPCDigitalMarketingAgencyPage() {
+  const articleSchema = generateArticleSchema({
+    headline: 'How to Choose a PPC Digital Marketing Agency That Actually Drives Revenue',
+    description:
+      'Real frameworks for choosing and working with a paid media advertising agency, including channel benchmarks, budget planning, and KPI formulas.',
+    author: 'Colin Hickmon',
+    datePublished: '2026-01-15',
+    dateModified: '2026-12-14',
+    url: '/ppc-digital-marketing-agency',
+    image: '/og-image.png',
+    keywords: ['PPC digital marketing agency', 'paid media advertising agency', 'Google Ads agency', 'Meta Ads agency'],
+  });
+
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Home', url: '/' },
+    { name: 'Articles', url: '/articles' },
     { name: 'PPC Digital Marketing Agency', url: '/ppc-digital-marketing-agency' },
   ]);
 
@@ -86,6 +99,10 @@ export default function PPCDigitalMarketingAgencyPage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: getStructuredDataScript(articleSchema) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: getStructuredDataScript(breadcrumbSchema) }}
@@ -116,6 +133,8 @@ export default function PPCDigitalMarketingAgencyPage() {
             </Link>
           </div>
         </header>
+
+        <main>
 
         {/* Hero Section */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
@@ -840,6 +859,8 @@ export default function PPCDigitalMarketingAgencyPage() {
           </div>
         </section>
 
+        </main>
+
         {/* Footer */}
         <footer className="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -858,7 +879,7 @@ export default function PPCDigitalMarketingAgencyPage() {
                 <h4 className="font-bold text-white mb-4">Resources</h4>
                 <ul className="space-y-2">
                   <li><Link href="/articles" className="hover:text-white transition">Articles</Link></li>
-                  <li><Link href="/locations" className="hover:text-white transition">Service Areas</Link></li>
+                  <li><Link href="/loan-officer-marketing" className="hover:text-white transition">Loan Officer Marketing</Link></li>
                   <li><Link href="/articles" className="hover:text-white transition">Agency Guides</Link></li>
                 </ul>
               </div>
