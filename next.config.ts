@@ -27,6 +27,16 @@ const nextConfig: NextConfig = {
       { source: '/social-media-marketing-agency-near-me', destination: '/articles', permanent: true },
     ];
   },
+  // Budge app legal/support pages. Standalone HTML in public/ rather than app
+  // routes so they skip the root layout's ad pixels: the Budge privacy policy
+  // says no advertising trackers. Both carry a noindex tag; keep them out of
+  // the sitemap and don't disallow them in robots.ts, or bots can't see it.
+  async rewrites() {
+    return [
+      { source: '/budge-privacy', destination: '/budge-privacy.html' },
+      { source: '/budge-support', destination: '/budge-support.html' },
+    ];
+  },
   images: {
     unoptimized: process.env.NODE_ENV === 'development',
     remotePatterns: [],
